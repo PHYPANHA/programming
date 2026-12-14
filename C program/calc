@@ -1,0 +1,9 @@
+#include<stdio.h>
+
+int main() {
+    float x=7, y=5;
+    
+
+
+    return 0;
+}
