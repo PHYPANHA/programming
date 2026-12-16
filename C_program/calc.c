@@ -1,9 +1,8 @@
 #include<stdio.h>
 int main(){
-    int x, y, z;
-    x=5;
-    y=7;
-    z= x & y;
-    printf("Z= x & y =", z);
-
+    int x=10;
+    float result;
+    result= x+5.5;
+    printf("result= %f\n", result);
+    return 0;
 }
