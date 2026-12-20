@@ -1,10 +1,7 @@
 #include<stdio.h>
 int main(){
-    int x = 10;
-    int y = 10;
-    printf("Increment of x++ is %d\n", x++);
-    printf("Value of x after increment is %d\n", x);
-    printf("Increment of ++y is %d\n", ++y);
-    printf("Value of y after increment is %d\n", y);
+    int a=6;
+    int b=3;
+    printf("A & B: %d", a&b);
     return 0;
 }

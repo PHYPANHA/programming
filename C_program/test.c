@@ -1,10 +1,7 @@
 #include<stdio.h>
 int main(){
-    int x=5;
-    printf("x&=3: %d\n", x&=3); // 1   
-    printf("x|=3: %d\n", x|=3); // 7
-    printf("x^=3: %d\n", x^=3); // 6
-    printf("x<<=3: %d\n", x<<=3); // 40
-    printf("x>>=3: %d\n", x>>=3); // 0
+    int x =25;
+    int y =10;
+    printf("X & Y: %d", x&y);
     return 0;
 }
