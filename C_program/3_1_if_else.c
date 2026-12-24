@@ -1,10 +1,10 @@
 #include<stdio.h>
 int main(){
-    int a = 7;
+    int a = 25;
     if(a % 2 ==0){
-        printf("a is even\n");
+        printf("%d is even\n", a);
     }
     else{
-        printf("a is odd\n");
+        printf("%d is odd\n", a);
     }
 }
