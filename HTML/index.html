@@ -1,61 +1,137 @@
-<style>
-  .Back {
-    background-color: rgb(0,0,200);
-    color: white;
-    border: none;
-    height: 36px;
-    width: 50px;
-    border-radius: 3px;
-    cursor: pointer;
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ដំណាក់កាលនៃការប្រើប្រាស់ Kubernetes</title>
+    <!-- Tailwind CSS សម្រាប់រចនា -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome សម្រាប់ Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts សម្រាប់អក្សរខ្មែរ -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&display=swap');
+        body { font-family: 'Battambang', sans-serif; }
+        .step-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .step-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800 py-10 px-4 md:px-12">
 
-  }
+    <div class="max-w-4xl mx-auto">
+        <!-- ផ្នែកក្បាល (Header) -->
+        <div class="text-center mb-12">
+            <h1 class="text-3xl md:text-4xl font-bold text-blue-800 mb-4">
+                <i class="fa-solid fa-dharmachakra mr-2 text-blue-600"></i>
+                ដំណាក់កាលនៃការប្រើប្រាស់ Kubernetes
+            </h1>
+            <p class="text-gray-600 max-w-2xl mx-auto text-lg">
+                ដំណើរការជាជំហានៗក្នុងការអនុវត្ត និងប្រើប្រាស់ប្រព័ន្ធ Kubernetes សម្រាប់ការគ្រប់គ្រងកុងតឺន័រ (Container Orchestration) ប្រកបដោយប្រសិទ្ធភាព។
+            </p>
+        </div>
 
- 
- 
-  .Tweet {
-    background-color: rgb(2,158,255);
-    color: white;
-    border: none;
-    height: 36px;
-    width: 70px;
-    border-radius: 18px;
-    font-weight: bold;
-    font-size: 13px;
-    cursor: pointer;
+        <!-- ផ្នែក Infographic Timeline -->
+        <div class="space-y-6 relative">
+            
+            <!-- បន្ទាត់តភ្ជាប់បញ្ឈរ (សម្រាប់អេក្រង់ធំ) -->
+            <div class="hidden md:block absolute left-[8.5%] top-10 bottom-10 w-1 bg-gray-300 z-0"></div>
 
-  }
-  
-  .Next {
-    background-color: rgb(0,0,200);
-    color: white;
-    border: none;
-    height: 36px;
-    width: 50px;
-    border-radius: 3px;
-    cursor: pointer;
+            <!-- ជំហានទី ១ -->
+            <div class="md:flex items-center justify-between step-card bg-white p-6 rounded-xl shadow-sm border-l-4 border-blue-500 relative z-10">
+                <div class="md:w-2/12 flex flex-col items-center mb-4 md:mb-0 bg-white py-2">
+                    <div class="w-16 h-16 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-2xl shadow-inner border-2 border-white">
+                        <i class="fas fa-box-open"></i>
+                    </div>
+                    <span class="block mt-2 font-bold text-gray-500">ជំហាន ១</span>
+                </div>
+                <div class="md:w-10/12 md:pl-8">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">ការវេចខ្ចប់កម្មវិធី (Containerization)</h3>
+                    <p class="text-gray-600 mb-4 leading-relaxed">បំប្លែងកម្មវិធីទៅជាកុងតឺន័រ (ឧទាហរណ៍៖ ការប្រើប្រាស់ Docker) ដើម្បីធានាបាននូវដំណើរការប្រកបដោយស្ថិរភាពនៅគ្រប់បរិស្ថាន។</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-blue-50 text-blue-600 px-3 py-1 rounded-md text-sm font-bold shadow-sm">#Docker</span>
+                        <span class="bg-blue-50 text-blue-600 px-3 py-1 rounded-md text-sm font-bold shadow-sm">#Image</span>
+                        <span class="bg-blue-50 text-blue-600 px-3 py-1 rounded-md text-sm font-bold shadow-sm">#Container</span>
+                    </div>
+                </div>
+            </div>
 
-  }
+            <!-- ជំហានទី ២ -->
+            <div class="md:flex items-center justify-between step-card bg-white p-6 rounded-xl shadow-sm border-l-4 border-indigo-500 relative z-10">
+                <div class="md:w-2/12 flex flex-col items-center mb-4 md:mb-0 bg-white py-2">
+                    <div class="w-16 h-16 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center text-2xl shadow-inner border-2 border-white">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <span class="block mt-2 font-bold text-gray-500">ជំហាន ២</span>
+                </div>
+                <div class="md:w-10/12 md:pl-8">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">ការរៀបចំប្រព័ន្ធ (Cluster Provisioning)</h3>
+                    <p class="text-gray-600 mb-4 leading-relaxed">បង្កើត និងកំណត់រចនាសម្ព័ន្ធ Kubernetes Cluster តាមរយៈសេវាកម្ម Cloud (ដូចជា EKS, GKE, AKS) ឬនៅលើម៉ាស៊ីនសេវាកម្មផ្ទាល់ (On-Premises)។</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-indigo-50 text-indigo-600 px-3 py-1 rounded-md text-sm font-bold shadow-sm">#Cluster</span>
+                        <span class="bg-indigo-50 text-indigo-600 px-3 py-1 rounded-md text-sm font-bold shadow-sm">#Nodes</span>
+                        <span class="bg-indigo-50 text-indigo-600 px-3 py-1 rounded-md text-sm font-bold shadow-sm">#Control Plane</span>
+                    </div>
+                </div>
+            </div>
 
-</style>
+            <!-- ជំហានទី ៣ -->
+            <div class="md:flex items-center justify-between step-card bg-white p-6 rounded-xl shadow-sm border-l-4 border-purple-500 relative z-10">
+                <div class="md:w-2/12 flex flex-col items-center mb-4 md:mb-0 bg-white py-2">
+                    <div class="w-16 h-16 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center text-2xl shadow-inner border-2 border-white">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <span class="block mt-2 font-bold text-gray-500">ជំហាន ៣</span>
+                </div>
+                <div class="md:w-10/12 md:pl-8">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">ការដាក់ឱ្យដំណើរការកម្មវិធី (Deployment & Orchestration)</h3>
+                    <p class="text-gray-600 mb-4 leading-relaxed">ដាក់ពង្រាយកម្មវិធីដោយប្រើប្រាស់ Kubernetes Objects ដូចជា Pods, Services និង Deployments ដើម្បីគ្រប់គ្រងដំណើរការ និងបណ្តាញទំនាក់ទំនង។</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-purple-50 text-purple-600 px-3 py-1 rounded-md text-sm font-bold shadow-sm">#Pods</span>
+                        <span class="bg-purple-50 text-purple-600 px-3 py-1 rounded-md text-sm font-bold shadow-sm">#Deployments</span>
+                        <span class="bg-purple-50 text-purple-600 px-3 py-1 rounded-md text-sm font-bold shadow-sm">#Services</span>
+                    </div>
+                </div>
+            </div>
 
-<button class="Back">
-    <<
-</button>
+            <!-- ជំហានទី ៤ -->
+            <div class="md:flex items-center justify-between step-card bg-white p-6 rounded-xl shadow-sm border-l-4 border-teal-500 relative z-10">
+                <div class="md:w-2/12 flex flex-col items-center mb-4 md:mb-0 bg-white py-2">
+                    <div class="w-16 h-16 bg-teal-100 text-teal-600 rounded-full flex items-center justify-center text-2xl shadow-inner border-2 border-white">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <span class="block mt-2 font-bold text-gray-500">ជំហាន ៤</span>
+                </div>
+                <div class="md:w-10/12 md:pl-8">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">ការពង្រីកទំហំស្វ័យប្រវត្តិ (Scaling & Automation)</h3>
+                    <p class="text-gray-600 mb-4 leading-relaxed">កំណត់រចនាសម្ព័ន្ធ Autoscaling (HPA) ដើម្បីបន្ថែម ឬបន្ថយចំនួនកុងតឺន័រ (Pods) ដោយស្វ័យប្រវត្តិ ទៅតាមទំហំនៃការប្រើប្រាស់ជាក់ស្តែង។</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-teal-50 text-teal-600 px-3 py-1 rounded-md text-sm font-bold shadow-sm">#HPA</span>
+                        <span class="bg-teal-50 text-teal-600 px-3 py-1 rounded-md text-sm font-bold shadow-sm">#Autoscaling</span>
+                        <span class="bg-teal-50 text-teal-600 px-3 py-1 rounded-md text-sm font-bold shadow-sm">#Load Balancing</span>
+                    </div>
+                </div>
+            </div>
 
-<button class="Subscribe">
-    SUBSCRIBE
-</button>
+            <!-- ជំហានទី ៥ -->
+            <div class="md:flex items-center justify-between step-card bg-white p-6 rounded-xl shadow-sm border-l-4 border-green-500 relative z-10">
+                <div class="md:w-2/12 flex flex-col items-center mb-4 md:mb-0 bg-white py-2">
+                    <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-2xl shadow-inner border-2 border-white">
+                        <i class="fas fa-shield-check"></i>
+                    </div>
+                    <span class="block mt-2 font-bold text-gray-500">ជំហាន ៥</span>
+                </div>
+                <div class="md:w-10/12 md:pl-8">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">ការតាមដាន និងសុវត្ថិភាព (Monitoring & Security)</h3>
+                    <p class="text-gray-600 mb-4 leading-relaxed">ប្រើប្រាស់ឧបករណ៍ដូចជា Prometheus និង Grafana ដើម្បីតាមដានសុខភាពប្រព័ន្ធ ព្រមទាំងអនុវត្តគោលការណ៍សុវត្ថិភាព (RBAC) យ៉ាងតឹងរ៉ឹង។</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-green-50 text-green-600 px-3 py-1 rounded-md text-sm font-bold shadow-sm">#Prometheus</span>
+                        <span class="bg-green-50 text-green-600 px-3 py-1 rounded-md text-sm font-bold shadow-sm">#Grafana</span>
+                        <span class="bg-green-50 text-green-600 px-3 py-1 rounded-md text-sm font-bold shadow-sm">#RBAC</span>
+                    </div>
+                </div>
+            </div>
 
-<button class="Join">
-    JOIN
-</button>
-
-<button class="Tweet">
-    TWEET
-</button>
-
-<button class="Next">
-    >>
-</button>
-
-<button class="Enter"><-]</button>
+        </div>
+    </div>
+</body>
+</html>
