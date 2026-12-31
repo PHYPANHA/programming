@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>មេរៀនទី ៣៖ រចនាសម្ព័ន្ធត្រួតពិនិត្យ (Control Structures) — C Programming</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Kantumruy+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-subtle: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-light: #eff6ff;
+      --primary-border: #bfdbfe;
+      --accent: #0f766e;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --warn-text: #92400e;
+      --danger-bg: #fef2f2;
+      --danger-border: #ef4444;
+      --danger-text: #991b1b;
+      --code-bg: #0f172a;
+      --code-header: #1e293b;
+      --code-text: #e2e8f0;
+      --terminal-bg: #111827;
+      --terminal-text: #a7f3d0;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-subtle: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #1f2937;
+      --primary: #60a5fa;
+      --primary-light: #172554;
+      --primary-border: #1e40af;
+      --accent: #2dd4bf;
+      --warn-bg: #29200b;
+      --warn-border: #d97706;
+      --warn-text: #fde68a;
+      --danger-bg: #2b1215;
+      --danger-border: #dc2626;
+      --danger-text: #fecaca;
+      --code-bg: #020617;
+      --code-header: #0f172a;
+      --code-text: #e2e8f0;
+      --terminal-bg: #020617;
+      --terminal-text: #6ee7b7;
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Kantumruy Pro', 'Khmer OS Siemreap', 'Noto Sans Khmer', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.85;
+      font-size: 16px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .brand-badge {
+      background: var(--primary);
+      color: #ffffff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .btn-icon {
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-icon:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 3.25rem 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .hero-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+
+    .hero-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      max-width: 880px;
+      color: #e2e8f0;
+      font-size: 1.03rem;
+      line-height: 1.9;
+    }
+
+    /* Main Layout */
+    .layout {
+      max-width: 1220px;
+      margin: 2rem auto 4rem;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      position: sticky;
+      top: 4.75rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .sidebar-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toc {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .toc a {
+      display: block;
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      padding: 0.45rem 0.7rem;
+      border-radius: 8px;
+      border-left: 3px solid transparent;
+      transition: all 0.18s ease;
+    }
+
+    .toc a:hover,
+    .toc a.active {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-left-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .toc-sub {
+      list-style: none;
+      padding-left: 0.9rem;
+      margin-top: 0.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .toc-sub a {
+      font-size: 0.85rem;
+      padding: 0.3rem 0.6rem;
+    }
+
+    /* Content Sections */
+    .content {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    section[id],
+    div[id] {
+      scroll-margin-top: 5.2rem;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 2px solid var(--primary-light);
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 1.75rem;
+      margin-bottom: 0.65rem;
+    }
+
+    h4 {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 1.35rem;
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      margin-bottom: 0.95rem;
+      color: var(--text);
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    code.inline {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      background: var(--surface-subtle);
+      color: var(--primary);
+      padding: 0.14rem 0.42rem;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+    }
+
+    /* Learning Outcomes Grid */
+    .outcomes-intro {
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+
+    .outcomes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .outcome-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 1.15rem 1.2rem;
+    }
+
+    .outcome-box.skills {
+      border-top-color: #0d9488;
+    }
+
+    .outcome-box.attitude {
+      border-top-color: #7c3aed;
+    }
+
+    .outcome-box h3 {
+      margin-top: 0;
+      margin-bottom: 0.65rem;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .outcome-box ul {
+      padding-left: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    /* Syntax Box */
+    .syntax-box {
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 0.95rem 1.15rem;
+      margin: 1rem 0 1.2rem;
+    }
+
+    .syntax-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .syntax-box pre {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.92rem;
+      color: var(--text);
+      white-space: pre-wrap;
+      line-height: 1.65;
+    }
+
+    /* Code Block */
+    .code-wrapper {
+      background: var(--code-bg);
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 1rem 0 1.25rem;
+      border: 1px solid #1e293b;
+    }
+
+    .code-header {
+      background: var(--code-header);
+      padding: 0.55rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .code-lang {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: #94a3b8;
+      font-weight: 500;
+    }
+
+    .dots {
+      display: inline-flex;
+      gap: 5px;
+      margin-right: 4px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    .dot.red { background: #ef4444; }
+    .dot.yellow { background: #f59e0b; }
+    .dot.green { background: #22c55e; }
+
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .code-wrapper pre {
+      margin: 0;
+      padding: 1.15rem 1.25rem;
+      overflow-x: auto;
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: var(--code-text);
+    }
+
+    /* Lightweight Syntax Highlight Tokens */
+    .tok-kw { color: #93c5fd; font-weight: 500; }
+    .tok-prep { color: #c084fc; }
+    .tok-str { color: #86efac; }
+    .tok-num { color: #fca5a5; }
+    .tok-cmt { color: #64748b; font-style: italic; }
+    .tok-fn { color: #fde047; }
+
+    /* Terminal Output Box */
+    .output-box {
+      background: var(--terminal-bg);
+      border: 1px solid #334155;
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 0.75rem 0 1.25rem;
+    }
+
+    .output-header {
+      background: #1f2937;
+      color: #cbd5e1;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.45rem 1rem;
+      border-bottom: 1px solid #334155;
+    }
+
+    .output-box pre {
+      padding: 0.95rem 1.2rem;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--terminal-text);
+      overflow-x: auto;
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: 10px;
+      padding: 1.1rem 1.25rem;
+      margin: 1.15rem 0;
+      border-left: 4px solid;
+    }
+
+    .callout-warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .callout-danger {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+      font-size: 0.98rem;
+    }
+
+    .callout p {
+      color: inherit;
+    }
+
+    .callout ul {
+      padding-left: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .divider {
+      border: 0;
+      border-top: 1px dashed var(--border);
+      margin: 1.65rem 0;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      padding: 1.5rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: static;
+      }
+      .outcomes-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 1.35rem;
+      }
+      .hero {
+        padding: 2.2rem 1.1rem;
+      }
+    }
+
+    /* Print Styling */
+    @media print {
+      .topbar, .sidebar, .copy-btn {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+        color: #000000;
+      }
+      .layout {
+        display: block;
+        margin: 0;
+        padding: 0;
+      }
+      .card {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+        break-inside: avoid-page;
+        margin-bottom: 1.25rem;
+      }
+      .hero {
+        background: #1e3a8a !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">C</span>
+        <span>មុខវិជ្ជា C Programming — ឆមាសទី ១</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn-icon" id="themeToggle" type="button" aria-label="ប្តូរពណ៌ផ្ទៃ">🌙 របៀបងងឹត</button>
+        <button class="btn-icon" type="button" onclick="window.print()">🖨️ បោះពុម្ព / PDF</button>
+      </div>
+    </div>
+  </header>
+  Top Navigation Bar -->
+  <!-- Hero Section -->
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-meta">កម្រិតបរិញ្ញាបត្រ (Bachelor Degree) • ជំពូកទី ៣</div>
+      <h1>មេរៀនទី ៣៖ រចនាសម្ព័ន្ធត្រួតពិនិត្យ (Control Structures)</h1>
+      <p>
+        ជាទូទៅ កម្មវិធី C ដំណើរការបញ្ជា (Statements) ពីលើចុះក្រោម តាមលំដាប់លំដោយ។ ប៉ុន្តែ នៅក្នុងការសរសេរកម្មវិធីជាក់ស្តែង
+        យើងតែងតែចង់ឱ្យកម្មវិធីចេះ <strong>«ធ្វើការសម្រេចចិត្ត»</strong> ថាតើត្រូវដំណើរការកូដមួយផ្នែក ឬរំលងវា ឬចង់ឱ្យវា
+        <strong>«ធ្វើការងារដដែលៗ»</strong> ច្រើនដង។ ដើម្បីសម្រេចការងារទាំងនេះ យើងត្រូវប្រើ
+        <strong>រចនាសម្ព័ន្ធត្រួតពិនិត្យ (Control Structures)</strong> ដែលចែកជាពីរធំៗគឺ៖
+        <strong>រចនាសម្ព័ន្ធលក្ខខណ្ឌ (Selection)</strong> និង <strong>រចនាសម្ព័ន្ធវិលជុំ (Iteration/Loop)</strong>។
+      </p>
+    </div>
+  </div>
+
+  <!-- Main Content Layout -->
+  <div class="layout">
+    <!-- Sidebar TOC -->
+    <aside class="sidebar" aria-label="មាតិកាមេរៀនទី ៣">
+      <div class="sidebar-title">មាតិកាមេរៀនទី ៣</div>
+      <ul class="toc">
+        <li><a href="#learning-outcomes">គោលបំណងនៃការសិក្សា</a></li>
+        <li>
+          <a href="#sec-3-1">៣.១. លក្ខខណ្ឌ (Selection)</a>
+          <ul class="toc-sub">
+            <li><a href="#if-stmt">១. ទម្រង់ if Statement</a></li>
+            <li><a href="#if-else-stmt">២. ទម្រង់ if-else Statement</a></li>
+            <li><a href="#else-if-ladder">៣. ទម្រង់ else if Ladder</a></li>
+            <li><a href="#nested-if">៤. ទម្រង់ Nested if</a></li>
+          </ul>
+        </li>
+        <li><a href="#sec-3-2">៣.២. Switch-case Statement</a></li>
+        <li>
+          <a href="#sec-3-3">៣.៣. ការអនុវត្តវិលជុំ (Loops)</a>
+          <ul class="toc-sub">
+            <li><a href="#while-loop">១. while loop</a></li>
+            <li><a href="#do-while-loop">២. do-while loop</a></li>
+            <li><a href="#for-loop">៣. for loop</a></li>
+          </ul>
+        </li>
+        <li><a href="#sec-3-4">៣.៤. Nested Loops &amp; Pattern</a></li>
+        <li><a href="#sec-3-5">៣.៥. Jump Statements</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Article -->
+    <main class="content">
+
+      <!-- Learning Outcomes -->
+      <section class="card" id="learning-outcomes">
+        <h2>គោលបំណងនៃការសិក្សា (Learning Outcomes)</h2>
+        <p class="outcomes-intro">ក្រោយពីបញ្ចប់ជំពូកនេះ និស្សិតនឹងមានសមត្ថភាព៖</p>
+        <div class="outcomes-grid">
+          <div class="outcome-box">
+            <h3>ចំណេះដឹង (Knowledge)</h3>
+            <ul>
+              <li>វិភាគលំហូរតក្កវិទ្យានៃការសម្រេចចិត្តពហុជម្រើស (<code class="inline">if</code>, <code class="inline">else if</code>, <code class="inline">else</code>, <code class="inline">switch-case</code>) និងលក្ខខណ្ឌតក្កវិទ្យា (<code class="inline">&amp;&amp;</code>, <code class="inline">||</code>, <code class="inline">!</code>)។</li>
+              <li>ប្រៀបធៀបយន្តការ និងករណីប្រើប្រាស់សមស្របរវាងរង្វិលជុំ <code class="inline">for</code>, <code class="inline">while</code>, និង <code class="inline">do-while</code> ព្រមទាំងពាក្យបញ្ជា <code class="inline">break</code> និង <code class="inline">continue</code>។</li>
+            </ul>
+          </div>
+          <div class="outcome-box skills">
+            <h3>បំណិន (Skills)</h3>
+            <ul>
+              <li>សរសេរកម្មវិធីសម្រេចចិត្ត (ដូចជាប្រព័ន្ធវាយតម្លៃនិទ្ទេស និងម៉ឺនុយជម្រើស) និងកម្មវិធីធ្វើការងារដដែលៗដោយប្រើរង្វិលជុំទោល និងរង្វិលជុំត្រួតគ្នា (Nested Loops)។</li>
+              <li>រុករក និងជួសជុលកំហុសតក្កវិទ្យាដូចជា រង្វិលជុំគ្មានទីបញ្ចប់ (Infinite Loops) និងកំហុស Off-by-one។</li>
+            </ul>
+          </div>
+          <div class="outcome-box attitude">
+            <h3>ឥរិយាបថ (Attitude)</h3>
+            <ul>
+              <li>មានទម្លាប់គិតតាមលំដាប់តក្កវិទ្យា និងរៀបចំការរុញចូលក្នុងនៃកូដ (Indentation) ឱ្យមានសណ្តាប់ធ្នាប់ងាយស្រួលអាន។</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3.1 -->
+      <section class="card" id="sec-3-1">
+        <h2>៣.១. លក្ខខណ្ឌ (Selection Statements)</h2>
+        <p>
+          រចនាសម្ព័ន្ធលក្ខខណ្ឌ អនុញ្ញាតឱ្យកម្មវិធីត្រួតពិនិត្យលក្ខខណ្ឌណាមួយ (ពិត ឬ មិនពិត) មុននឹងសម្រេចចិត្តដំណើរការប្លុកកូដ។
+        </p>
+
+        <!-- 1. if -->
+        <div id="if-stmt">
+          <h3>១. ទម្រង់ if Statement</h3>
+          <p>
+            ទម្រង់សាមញ្ញបំផុត ដោយធ្វើការគណនាតាមលក្ខខណ្ឌ។ កូដនៅក្នុងប្លុក <code class="inline">{ }</code> របស់ <code class="inline">if</code>
+            នឹងត្រូវបានដំណើរការ លុះត្រាតែលក្ខខណ្ឌ (Condition) មានតម្លៃ <strong>ពិត (True / 1)</strong>។
+          </p>
+
+          <div class="syntax-box">
+            <div class="syntax-label">ទម្រង់ទូទៅ (Syntax)</div>
+            <pre>if (លក្ខខណ្ឌ) {
+    // កូដដំណើរការបើសិនលក្ខខណ្ឌពិត
+}</pre>
+          </div>
+
+          <div class="code-wrapper">
+            <div class="code-header">
+              <span class="code-lang"><span class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></span> C Example — if Statement</span>
+              <button class="copy-btn" type="button">ចម្លងកូដ</button>
+            </div>
+            <pre><code class="language-c">int age = 20;
+if (age &gt;= 18) {
+    printf("អ្នកមានសិទ្ធិបោះឆ្នោត។
+");
+}</code></pre>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <!-- 2. if-else -->
+        <div id="if-else-stmt">
+          <h3>២. ទម្រង់ if-else Statement</h3>
+          <p>
+            ផ្តល់ជម្រើសពីរ៖ ប្រសិនបើលក្ខខណ្ឌពិត វាដំណើរការប្លុក <code class="inline">if</code>។
+            តែបើមិនពិតទេ (False / 0) វានឹងដំណើរការប្លុក <code class="inline">else</code> ជំនួសវិញ។
+          </p>
+
+          <div class="code-wrapper">
+            <div class="code-header">
+              <span class="code-lang"><span class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></span> C Example — if-else Statement</span>
+              <button class="copy-btn" type="button">ចម្លងកូដ</button>
+            </div>
+            <pre><code class="language-c">int number = 7;
+if (number % 2 == 0) {
+    printf("លេខគូ (Even Number)
+");
+} else {
+    printf("លេខសេស (Odd Number)
+");
+}</code></pre>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <!-- 3. else if ladder -->
+        <div id="else-if-ladder">
+          <h3>៣. ទម្រង់ else if Ladder (ជណ្តើរលក្ខខណ្ឌ)</h3>
+          <p>
+            ប្រើនៅពេលយើងមានជម្រើសច្រើនជាងពីរ ដើម្បីត្រួតពិនិត្យ។ វាជាការផ្សំគ្នានៃ <code class="inline">if</code> និង <code class="inline">else</code>។
+          </p>
+
+          <div class="code-wrapper">
+            <div class="code-header">
+              <span class="code-lang"><span class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></span> C Example — else if Ladder</span>
+              <button class="copy-btn" type="button">ចម្លងកូដ</button>
+            </div>
+            <pre><code class="language-c">int score = 85;
+
+if (score &gt;= 90) {
+    printf("និទ្ទេស A
+");
+} else if (score &gt;= 80) {
+    printf("និទ្ទេស B
+");
+} else if (score &gt;= 70) {
+    printf("និទ្ទេស C
+");
+} else {
+    printf("ធ្លាក់ (F)
+");
+}</code></pre>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <!-- 4. Nested if -->
+        <div id="nested-if">
+          <h3>៤. ទម្រង់ Nested if (if ត្រួតគ្នា)</h3>
+          <p>
+            គឺការប្រើប្រាស់ <code class="inline">if</code> នៅក្នុង <code class="inline">if</code> មួយទៀត ដើម្បីពិនិត្យលក្ខខណ្ឌលម្អិតបន្ថែម។
+          </p>
+
+          <div class="code-wrapper">
+            <div class="code-header">
+              <span class="code-lang"><span class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></span> C Example — Nested if</span>
+              <button class="copy-btn" type="button">ចម្លងកូដ</button>
+            </div>
+            <pre><code class="language-c">int age = 25;
+int hasID = 1; // 1 តំណាងឱ្យ True
+
+if (age &gt;= 18) {
+    if (hasID == 1) {
+        printf("អ្នកអាចចូលរួមកម្មវិធីបាន។
+");
+    } else {
+        printf("អ្នកខ្វះអត្តសញ្ញាណប័ណ្ណ។
+");
+    }
+} else {
+    printf("អ្នកមិនទាន់គ្រប់អាយុទេ។
+");
+}</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3.2 -->
+      <section class="card" id="sec-3-2">
+        <h2>៣.២. លក្ខខណ្ឌច្រើនជម្រើស (Switch-case Statement)</h2>
+        <p>
+          <code class="inline">switch</code> ត្រូវបានប្រើជាជម្រើសជំនួស <code class="inline">else if ladder</code>
+          ក្នុងករណីដែលយើងចង់ប្រៀបធៀបអថេរមួយ ជាមួយនឹងតម្លៃជាក់លាក់ច្រើន (Constant values)។ វាធ្វើឱ្យកូដមើលទៅស្រឡះជាងមុន។
+        </p>
+
+        <div class="callout callout-warn">
+          <div class="callout-title">ចំណាំសំខាន់</div>
+          <p>
+            <code class="inline">switch</code> អាចប្រើបានតែជាមួយអថេរប្រភេទ <code class="inline">int</code> និង <code class="inline">char</code> ប៉ុណ្ណោះ។
+            មិនអាចប្រើជាមួយ <code class="inline">float</code> ឬ <code class="inline">String</code> បានទេ។
+          </p>
+        </div>
+
+        <div class="code-wrapper">
+          <div class="code-header">
+            <span class="code-lang"><span class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></span> C Example — switch-case</span>
+            <button class="copy-btn" type="button">ចម្លងកូដ</button>
+          </div>
+          <pre><code class="language-c">int day = 7;
+switch (day) {
+    case 1:
+        printf("Monday
+");
+        break; // បញ្ចប់ការត្រួតពិនិត្យនៅត្រឹមនេះ
+    case 2:
+        printf("Tuesday
+");
+        break;
+    case 3:
+        printf("Wednesday
+");
+        break;
+    case 4:
+        printf("Thursday
+");
+        break;
+    case 5:
+        printf("Friday
+");
+        break;
+    case 6:
+        printf("Saturday
+");
+        break;
+    case 7:
+        printf("Sunday
+");
+        break;
+    default: // ដំណើរការបើគ្មាន case ណាមួយត្រូវសោះ
+        printf("Input wrong value.
+");
+}</code></pre>
+        </div>
+      </section>
+
+      <!-- Section 3.3 -->
+      <section class="card" id="sec-3-3">
+        <h2>៣.៣. ការអនុវត្តវិលជុំ (Iteration Statements / Loops)</h2>
+        <p>
+          Loops ប្រើសម្រាប់ដំណើរការប្លុកកូដណាមួយដដែលៗ ច្រើនដង រហូតដល់លក្ខខណ្ឌក្លាយជាមិនពិត។ ភាសា C មាន Loops ៣ ប្រភេទគឺ
+          <code class="inline">while loop</code>, <code class="inline">do-while loop</code>, និង <code class="inline">for loop</code>។
+        </p>
+
+        <!-- 1. while loop -->
+        <div id="while-loop">
+          <h3>១. while loop</h3>
+          <p>
+            នៅក្នុងភាសាសរសេរកម្មវិធី C <code class="inline">while loop</code> ដំណើរការប្លុកកូដដដែលៗ ដរាបណាលក្ខខណ្ឌដែលបានកំណត់មានតម្លៃ
+            <strong>ពិត (true)</strong> (នៅក្នុងភាសា C រាល់តម្លៃដែលខុសពីសូន្យត្រូវបានចាត់ទុកថា <code class="inline">true</code>
+            ហើយតម្លៃ <code class="inline">0</code> ត្រូវបានចាត់ទុកថា <code class="inline">false</code>)។
+          </p>
+          <p>
+            ដោយសារវាជា <strong>Entry-Controlled Loop</strong> លក្ខខណ្ឌត្រូវបានត្រួតពិនិត្យមុនរាល់ការដំណើរការជុំនីមួយៗ។
+            ប្រសិនបើលក្ខខណ្ឌមានតម្លៃ <code class="inline">0</code> (មិនពិត) តាំងពីដំបូង ប្លុកកូដនៅខាងក្នុង Loop នឹងត្រូវបានរំលងចោលទាំងស្រុង។
+          </p>
+
+          <div class="syntax-box">
+            <div class="syntax-label">ទម្រង់ទូទៅ (Syntax)</div>
+            <pre>while (condition) {
+    // statement
+}</pre>
+          </div>
+
+          <h4>a. Counter-Controlled Loop (ការបង្ហាញលេខពី ១ ដល់ ៥)</h4>
+          <p>
+            ទម្រង់ស្តង់ដារនេះប្រើអថេររាប់ (Counter Variable) ដើម្បីដំណើរការ Loop តាមចំនួនជុំដែលបានកំណត់ជាក់លាក់។
+          </p>
+
+          <div class="code-wrapper">
+            <div class="code-header">
+              <span class="code-lang"><span class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></span> C Example — Counter-Controlled while</span>
+              <button class="copy-btn" type="button">ចម្លងកូដ</button>
+            </div>
+            <pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int i = 1; // ការកំណត់តម្លៃដំបូង (Initialization)
+    while (i &lt;= 5) { // លក្ខខណ្ឌ (Condition)
+        printf("Number: %d
+", i);
+        i++; // ការធ្វើបច្ចុប្បន្នភាព (Update)
+    }
+    return 0;
+}</code></pre>
+          </div>
+
+          <div class="output-box">
+            <div class="output-header">លទ្ធផល (Output)</div>
+            <pre>Number: 1
+Number: 2
+Number: 3
+Number: 4
+Number: 5</pre>
+          </div>
+
+          <h4>b. Sentinel-Controlled Loop (ការបូកសរុបលេខដែលអ្នកប្រើប្រាស់បញ្ចូល)</h4>
+          <p>
+            <code class="inline">while loop</code> ស័ក្តិសមបំផុតនៅពេលដែលយើងមិនដឹងចំនួនទិន្នន័យដែលត្រូវបញ្ចូលជាមុន។
+            កម្មវិធីនេះបូកសរុបលេខដែលអ្នកប្រើប្រាស់បញ្ចូល រហូតដល់ពួកគេបញ្ចូលលេខ <code class="inline">0</code> ដើម្បីឈប់។
+          </p>
+
+          <div class="code-wrapper">
+            <div class="code-header">
+              <span class="code-lang"><span class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></span> C Example — Sentinel-Controlled while</span>
+              <button class="copy-btn" type="button">ចម្លងកូដ</button>
+            </div>
+            <pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int num;
+    int sum = 0;
+
+    printf("Enter numbers to add (enter 0 to stop):
+");
+    scanf("%d", &amp;num);
+
+    while (num != 0) {
+        sum += num;
+        scanf("%d", &amp;num);
+    }
+
+    printf("Total Sum: %d
+", sum);
+    return 0;
+}</code></pre>
+          </div>
+
+          <h4>c. ការប្រើប្រាស់ break ដើម្បីចាកចេញពី Loop</h4>
+          <p>
+            ការបង្កើតរង្វិលជុំមិនចេះចប់ដោយចេតនា (<code class="inline">while (1)</code>) ផ្សំជាមួយ <code class="inline">break</code>
+            គឺជាទម្រង់ពេញនិយមមួយក្នុងភាសា C សម្រាប់ការបង្កើតម៉ឺនុយ (Menu) ឬការផ្ទៀងផ្ទាត់ទិន្នន័យបញ្ចូល (Input Validation)។
+          </p>
+
+          <div class="code-wrapper">
+            <div class="code-header">
+              <span class="code-lang"><span class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></span> C Example — while (1) with break</span>
+              <button class="copy-btn" type="button">ចម្លងកូដ</button>
+            </div>
+            <pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main(void) {
+    int number;
+    while (1) {
+        printf("Enter a positive number: ");
+        scanf("%d", &amp;number);
+
+        if (number &gt; 0) {
+            break; // ចាកចេញពី Loop ភ្លាមៗ
+        }
+        printf("Invalid input. Try again.
+");
+    }
+    printf("You entered: %d
+", number);
+    return 0;
+}</code></pre>
+          </div>
+
+          <div class="callout callout-danger">
+            <div class="callout-title">កំហុសទូទៅដែលគួរជៀសវាងក្នុងភាសា C</div>
+            <ul>
+              <li>
+                <strong>ការដាក់សញ្ញា Semicolon (<code class="inline">;</code>) ដោយចៃដន្យ៖</strong>
+                ការដាក់សញ្ញា <code class="inline">;</code> ភ្លាមៗបន្ទាប់ពីលក្ខខណ្ឌ នឹងបង្កើតជាប្លុក Loop ទទេ ដែលជាញឹកញាប់នាំឱ្យកើតមាន Infinite Loop (រង្វិលជុំមិនចេះចប់)។
+              </li>
+              <li>
+                <strong>ការប្រើសញ្ញាផ្តល់តម្លៃ (<code class="inline">=</code>) ជំនួសឱ្យសញ្ញាប្រៀបធៀប (<code class="inline">==</code>)៖</strong>
+                នៅក្នុងភាសា C ឃ្លា <code class="inline">while (x = 5)</code> ផ្តល់តម្លៃ 5 ទៅឱ្យ x ហើយវាយតម្លៃចេញជា 5 (true) ដែលធ្វើឱ្យកើតមាន Infinite Loop។ ត្រូវប្រើ <code class="inline">==</code> ជានិច្ចសម្រាប់ការប្រៀបធៀបភាពស្មើគ្នា។
+              </li>
+              <li>
+                <strong>ការភ្លេចឃ្លា Update៖</strong>
+                ការភ្លេចបង្កើន ឬកែប្រែតម្លៃអថេរគ្រប់គ្រង Loop នឹងធ្វើឱ្យលក្ខខណ្ឌមិនអាចក្លាយជា 0 (false) បានឡើយ។
+              </li>
+            </ul>
+          </div>
+
+          <div class="code-wrapper">
+            <div class="code-header">
+              <span class="code-lang"><span class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></span> ឧទាហរណ៍កំហុស — Semicolon បង្កជា Infinite Loop</span>
+              <button class="copy-btn" type="button">ចម្លងកូដ</button>
+            </div>
+            <pre><code class="language-c">// ខុស៖ ដំណើរការមិនចេះចប់ ដោយសារ i++ ស្ថិតនៅខាងក្រៅ Loop
+while (i &lt;= 5); {
+    printf("%d
+", i);
+    i++;
+}</code></pre>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <!-- 2. do-while loop -->
+        <div id="do-while-loop">
+          <h3>២. do-while loop</h3>
+          <p>
+            ដំណើរការកូដក្នុងប្លុក <strong>យ៉ាងហោចណាស់ម្តង</strong> មុននឹងធ្វើការត្រួតពិនិត្យលក្ខខណ្ឌនៅចុងបញ្ចប់។
+          </p>
+
+          <div class="code-wrapper">
+            <div class="code-header">
+              <span class="code-lang"><span class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></span> C Example — do-while loop</span>
+              <button class="copy-btn" type="button">ចម្លងកូដ</button>
+            </div>
+            <pre><code class="language-c">int j = 1;
+do {
+    printf("តម្លៃ j = %d
+", j);
+    j++;
+} while (j &lt;= 5); // ត្រូវមានសញ្ញា ; នៅខាងចុង</code></pre>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <!-- 3. for loop -->
+        <div id="for-loop">
+          <h3>៣. for loop</h3>
+          <p>
+            ជា Loop ដែលពេញនិយមបំផុត ព្រោះវាប្រមូលផ្តុំ <strong>Initialization</strong>, <strong>Condition</strong>,
+            និង <strong>Update</strong> មកដាក់ក្នុងបន្ទាត់តែមួយ ដែលធ្វើឱ្យកូដខ្លីនិងច្បាស់លាស់។
+          </p>
+
+          <div class="syntax-box">
+            <div class="syntax-label">ទម្រង់ទូទៅ (Syntax)</div>
+            <pre>for (កំណត់តម្លៃដំបូង; លក្ខខណ្ឌ; ការប្រែប្រួលតម្លៃ) {
+    // កូដបញ្ជា
+}</pre>
+          </div>
+
+          <div class="code-wrapper">
+            <div class="code-header">
+              <span class="code-lang"><span class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></span> C Example — for loop</span>
+              <button class="copy-btn" type="button">ចម្លងកូដ</button>
+            </div>
+            <pre><code class="language-c">// បង្ហាញលេខពី 1 ដល់ 5
+for (int k = 1; k &lt;= 5; k++) {
+    printf("តម្លៃ k = %d
+", k);
+}</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3.4 -->
+      <section class="card" id="sec-3-4">
+        <h2>៣.៤. Nested Loops និងការគូរទម្រង់ផ្សេងៗ (Pattern Printing)</h2>
+        <p>
+          <strong>Nested loop</strong> គឺការបង្កើត Loop មួយនៅខាងក្នុង Loop មួយទៀត។ វាត្រូវបានប្រើប្រាស់យ៉ាងទូលំទូលាយសម្រាប់ធ្វើការងារជាមួយ
+          <strong>ទិន្នន័យជាតារាង (Rows និង Columns)</strong> ឬ <strong>ម៉ាទ្រីស</strong>។
+        </p>
+        <h3>ឧទាហរណ៍៖ ការគូរទម្រង់ផ្កាយជារាងត្រីកោណកែង (Right-angled Triangle)</h3>
+
+        <div class="code-wrapper">
+          <div class="code-header">
+            <span class="code-lang"><span class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></span> C Example — Nested Loops Pattern</span>
+            <button class="copy-btn" type="button">ចម្លងកូដ</button>
+          </div>
+          <pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int rows = 5;
+
+    // Outer loop គ្រប់គ្រងជួរដេក (Rows)
+    for (int i = 1; i &lt;= rows; i++) {
+        // Inner loop គ្រប់គ្រងចំនួនផ្កាយក្នុងជួរនីមួយៗ (Columns)
+        for (int j = 1; j &lt;= i; j++) {
+            printf("* ");
+        }
+        printf("
+"); // ចុះបន្ទាត់ថ្មី ក្រោយចប់មួយជួរដេក
+    }
+    return 0;
+}</code></pre>
+        </div>
+
+        <div class="output-box">
+          <div class="output-header">លទ្ធផលទទួលបាន (Output)</div>
+          <pre>*
+* *
+* * *
+* * * *
+* * * * *</pre>
+        </div>
+      </section>
+
+      <!-- Section 3.5 -->
+      <section class="card" id="sec-3-5">
+        <h2>៣.៥. Jump Statements (break, continue, goto)</h2>
+        <p>
+          បញ្ជាទាំងនេះ ប្រើសម្រាប់ផ្លាស់ប្តូរលំហូររបស់ Loop ឬ Switch ភ្លាមៗដោយមិនខ្វល់ពីលក្ខខណ្ឌរបស់វា។
+        </p>
+
+        <h3>១. break Statement</h3>
+        <p>
+          ប្រើសម្រាប់ <strong>បំបែកឬចាកចេញ (Exit)</strong> ពី loop (<code class="inline">for</code>, <code class="inline">while</code>, <code class="inline">do-while</code>)
+          ឬ <code class="inline">switch</code> ភ្លាមៗ ទោះបីជាលក្ខខណ្ឌនៅពិតក៏ដោយ។
+        </p>
+
+        <div class="code-wrapper">
+          <div class="code-header">
+            <span class="code-lang"><span class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></span> C Example — break</span>
+            <button class="copy-btn" type="button">ចម្លងកូដ</button>
+          </div>
+          <pre><code class="language-c">for (int i = 1; i &lt;= 10; i++) {
+    if (i == 5) {
+        break; // ឈប់ដំណើរការ loop ត្រឹមនេះ (ពេល i ស្មើ 5)
+    }
+    printf("%d ", i);
+}</code></pre>
+        </div>
+
+        <div class="output-box">
+          <div class="output-header">លទ្ធផល (Output)</div>
+          <pre>1 2 3 4</pre>
+        </div>
+
+        <hr class="divider" />
+
+        <h3>២. continue Statement</h3>
+        <p>
+          ប្រើសម្រាប់ <strong>រំលង (Skip)</strong> ជុំបច្ចុប្បន្ន ហើយលោតទៅចាប់ផ្តើមជុំបន្ទាប់នៃ Loop តែម្តង។
+        </p>
+
+        <div class="code-wrapper">
+          <div class="code-header">
+            <span class="code-lang"><span class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></span> C Example — continue</span>
+            <button class="copy-btn" type="button">ចម្លងកូដ</button>
+          </div>
+          <pre><code class="language-c">for (int i = 1; i &lt;= 5; i++) {
+    if (i == 3) {
+        continue; // រំលងលេខ 3 (មិនដំណើរការកូដខាងក្រោមក្នុងជុំនេះទេ)
+    }
+    printf("%d ", i);
+}</code></pre>
+        </div>
+
+        <div class="output-box">
+          <div class="output-header">លទ្ធផល (Output)</div>
+          <pre>1 2 4 5</pre>
+        </div>
+
+        <hr class="divider" />
+
+        <h3>៣. goto Statement</h3>
+        <p>
+          អនុញ្ញាតឱ្យកម្មវិធីលោតទៅកាន់ទីតាំងណាមួយ (Label) នៅក្នុងអនុគមន៍តែមួយ។
+        </p>
+
+        <div class="callout callout-warn">
+          <div class="callout-title">ចំណាំ</div>
+          <p>
+            ការប្រើប្រាស់ <code class="inline">goto</code> មិនត្រូវបានលើកទឹកចិត្តទេ ក្នុងការសរសេរកម្មវិធីទំនើប
+            ព្រោះវាធ្វើឱ្យកូដស្មុគស្មាញ និងពិបាកតាមដាន ដែលគេហៅថា <strong>Spaghetti Code</strong>។
+          </p>
+        </div>
+
+        <div class="code-wrapper">
+          <div class="code-header">
+            <span class="code-lang"><span class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></span> C Example — goto</span>
+            <button class="copy-btn" type="button">ចម្លងកូដ</button>
+          </div>
+          <pre><code class="language-c">int num = 1;
+print_label: // នេះគឺជា Label
+    printf("%d ", num);
+    num++;
+    if (num &lt;= 5) {
+        goto print_label; // លោតត្រឡប់ទៅខាងលើវិញ
+    }</code></pre>
+        </div>
+
+        <div class="output-box">
+          <div class="output-header">លទ្ធផល (Output)</div>
+          <pre>1 2 3 4 5</pre>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer>
+    ឯកសារមេរៀន C Programming • ជំពូកទី ៣៖ រចនាសម្ព័ន្ធត្រួតពិនិត្យ (Control Structures)
+  </footer>
+
+  <script>
+    // 1. Dark/Light Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('lesson3-theme');
+    if (savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      themeToggle.textContent = '☀️ របៀបភ្លឺ';
+    }
+    themeToggle.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        localStorage.setItem('lesson3-theme', 'light');
+        themeToggle.textContent = '🌙 របៀបងងឹត';
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('lesson3-theme', 'dark');
+        themeToggle.textContent = '☀️ របៀបភ្លឺ';
+      }
+    });
+
+    // 2. Copy Code Buttons
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const codeEl = btn.closest('.code-wrapper').querySelector('pre code');
+        const rawText = codeEl.innerText;
+        try {
+          await navigator.clipboard.writeText(rawText);
+          const original = btn.textContent;
+          btn.textContent = '✓ បានចម្លង';
+          setTimeout(() => { btn.textContent = original; }, 1600);
+        } catch (err) {
+          btn.textContent = 'មិនអាចចម្លងបាន';
+          setTimeout(() => { btn.textContent = 'ចម្លងកូដ'; }, 1600);
+        }
+      });
+    });
+
+    // 3. Lightweight Offline C Syntax Highlighter
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function highlightC(code) {
+      const tokenRegex = /(\/\/[^
+]*|\/\*[\s\S]*?\*\/|"(?:\.|[^"\])*"|^\s*#\s*\w+[^
+]*|(?:int|float|double|char|void|if|else|switch|case|default|break|continue|goto|while|do|for|return)|(?:printf|scanf|main)|\d+)/gm;
+      let result = '';
+      let lastIndex = 0;
+      let match;
+
+      while ((match = tokenRegex.exec(code)) !== null) {
+        if (match.index > lastIndex) {
+          result += escapeHtml(code.slice(lastIndex, match.index));
+        }
+        const tok = match[0];
+        let cls = '';
+        if (tok.startsWith('//') || tok.startsWith('/*')) {
+          cls = 'tok-cmt';
+        } else if (tok.startsWith('"')) {
+          cls = 'tok-str';
+        } else if (/^\s*#/.test(tok)) {
+          cls = 'tok-prep';
+        } else if (/^(printf|scanf|main)$/.test(tok)) {
+          cls = 'tok-fn';
+        } else if (/^\d+$/.test(tok)) {
+          cls = 'tok-num';
+        } else {
+          cls = 'tok-kw';
+        }
+        result += `<span class="${cls}">${escapeHtml(tok)}</span>`;
+        lastIndex = tokenRegex.lastIndex;
+      }
+
+      if (lastIndex < code.length) {
+        result += escapeHtml(code.slice(lastIndex));
+      }
+      return result;
+    }
+
+    document.querySelectorAll('code.language-c').forEach((el) => {
+      const raw = el.textContent;
+      el.innerHTML = highlightC(raw);
+    });
+
+    // 4. Active TOC Highlight on Scroll
+    const tocLinks = Array.from(document.querySelectorAll('.toc a'));
+    const sections = tocLinks
+      .map((a) => document.querySelector(a.getAttribute('href')))
+      .filter(Boolean);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            tocLinks.forEach((link) => {
+              link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+            });
+          }
+        });
+      },
+      { rootMargin: '-18% 0px -70% 0px', threshold: 0 }
+    );
+
+    sections.forEach((sec) => observer.observe(sec));
+  </script>
+</body>
+</html>
