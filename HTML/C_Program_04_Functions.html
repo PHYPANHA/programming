@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>មេរៀនទី ៤៖ អនុគមន៍ (Functions) — C Programming</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Kantumruy+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-subtle: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-light: #eff6ff;
+      --primary-border: #bfdbfe;
+      --accent: #0f766e;
+      --info-bg: #f0f9ff;
+      --info-border: #0284c7;
+      --info-text: #0c4a6e;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --warn-text: #92400e;
+      --danger-bg: #fef2f2;
+      --danger-border: #ef4444;
+      --danger-text: #991b1b;
+      --code-bg: #0f172a;
+      --code-header: #1e293b;
+      --code-text: #e2e8f0;
+      --terminal-bg: #111827;
+      --terminal-text: #a7f3d0;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-subtle: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #1f2937;
+      --primary: #60a5fa;
+      --primary-light: #172554;
+      --primary-border: #1e40af;
+      --accent: #2dd4bf;
+      --info-bg: #082f49;
+      --info-border: #38bdf8;
+      --info-text: #bae6fd;
+      --warn-bg: #29200b;
+      --warn-border: #d97706;
+      --warn-text: #fde68a;
+      --danger-bg: #2b1215;
+      --danger-border: #dc2626;
+      --danger-text: #fecaca;
+      --code-bg: #020617;
+      --code-header: #0f172a;
+      --code-text: #e2e8f0;
+      --terminal-bg: #020617;
+      --terminal-text: #6ee7b7;
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Kantumruy Pro', 'Khmer OS Battambang', 'Khmer OS Siemreap', 'Noto Sans Khmer', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.85;
+      font-size: 16px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    /* Top Navigation Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .brand-badge {
+      background: var(--primary);
+      color: #ffffff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .btn-icon {
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-icon:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 3.25rem 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .hero-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+
+    .hero-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-family: 'Kantumruy Pro', 'Khmer OS Muol Light', serif;
+      font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+      font-weight: 700;
+      line-height: 1.45;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      max-width: 880px;
+      color: #e2e8f0;
+      font-size: 1.03rem;
+      line-height: 1.9;
+    }
+
+    /* Main Layout */
+    .layout {
+      max-width: 1220px;
+      margin: 2rem auto 4rem;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: 275px minmax(0, 1fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    /* Sidebar TOC */
+    .sidebar {
+      position: sticky;
+      top: 4.75rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .sidebar-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toc {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .toc a {
+      display: block;
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.91rem;
+      padding: 0.45rem 0.7rem;
+      border-radius: 8px;
+      border-left: 3px solid transparent;
+      transition: all 0.18s ease;
+    }
+
+    .toc a:hover,
+    .toc a.active {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-left-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .toc-sub {
+      list-style: none;
+      padding-left: 0.9rem;
+      margin-top: 0.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .toc-sub a {
+      font-size: 0.84rem;
+      padding: 0.3rem 0.6rem;
+    }
+
+    /* Content Sections */
+    .content {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    section[id],
+    div[id] {
+      scroll-margin-top: 5.2rem;
+    }
+
+    h2 {
+      font-size: 1.42rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 2px solid var(--primary-light);
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 1.65rem;
+      margin-bottom: 0.65rem;
+    }
+
+    h4 {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      margin-bottom: 0.95rem;
+      color: var(--text);
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    code.inline {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      background: var(--surface-subtle);
+      color: var(--primary);
+      padding: 0.14rem 0.42rem;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+    }
+
+    /* Styled Lists */
+    .styled-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      margin: 0.9rem 0 1.15rem;
+    }
+
+    .styled-list li {
+      position: relative;
+      padding: 0.75rem 1rem 0.75rem 2.35rem;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .styled-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0.95rem;
+      top: 0.75rem;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Learning Outcomes Grid */
+    .outcomes-intro {
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+
+    .outcomes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .outcome-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 1.15rem 1.2rem;
+    }
+
+    .outcome-box.skills {
+      border-top-color: #0d9488;
+    }
+
+    .outcome-box.attitude {
+      border-top-color: #7c3aed;
+    }
+
+    .outcome-box h3 {
+      margin-top: 0;
+      margin-bottom: 0.65rem;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .outcome-box ul {
+      padding-left: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    /* Feature Grid (Benefits / Scope / Storage Classes) */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin: 1rem 0 1.25rem;
+    }
+
+    .mini-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.25rem;
+    }
+
+    .mini-card-title {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+      font-size: 1rem;
+    }
+
+    .mini-card p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-bottom: 0;
+    }
+
+    /* Syntax Box */
+    .syntax-box {
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 0.95rem 1.15rem;
+      margin: 0.9rem 0 1.2rem;
+    }
+
+    .syntax-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .syntax-box pre {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.92rem;
+      color: var(--text);
+      white-space: pre-wrap;
+      line-height: 1.65;
+    }
+
+    /* Math Formula Pill */
+    .formula-box {
+      background: var(--info-bg);
+      border: 1px solid var(--info-border);
+      border-radius: 10px;
+      padding: 0.9rem 1.2rem;
+      margin: 1rem 0 1.2rem;
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--info-text);
+    }
+
+    /* Code Block */
+    .code-wrapper {
+      background: var(--code-bg);
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 1rem 0 1.25rem;
+      border: 1px solid #1e293b;
+    }
+
+    .code-header {
+      background: var(--code-header);
+      padding: 0.55rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .code-lang {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: #94a3b8;
+      font-weight: 500;
+    }
+
+    .dots {
+      display: inline-flex;
+      gap: 5px;
+      margin-right: 4px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    .dot.red { background: #ef4444; }
+    .dot.yellow { background: #f59e0b; }
+    .dot.green { background: #22c55e; }
+
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .code-wrapper pre {
+      margin: 0;
+      padding: 1.15rem 1.25rem;
+      overflow-x: auto;
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: var(--code-text);
+    }
+
+    /* Offline Syntax Highlight Tokens */
+    .tok-kw { color: #93c5fd; font-weight: 500; }
+    .tok-prep { color: #c084fc; }
+    .tok-str { color: #86efac; }
+    .tok-num { color: #fca5a5; }
+    .tok-cmt { color: #94a3b8; font-style: italic; }
+    .tok-fn { color: #fde047; }
+
+    /* Terminal Output Box */
+    .output-box {
+      background: var(--terminal-bg);
+      border: 1px solid #334155;
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 0.75rem 0 1.25rem;
+    }
+
+    .output-header {
+      background: #1f2937;
+      color: #cbd5e1;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.45rem 1rem;
+      border-bottom: 1px solid #334155;
+    }
+
+    .output-box pre {
+      padding: 0.95rem 1.2rem;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--terminal-text);
+      overflow-x: auto;
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: 10px;
+      padding: 1.1rem 1.25rem;
+      margin: 1.15rem 0;
+      border-left: 4px solid;
+    }
+
+    .callout-info {
+      background: var(--info-bg);
+      border-color: var(--info-border);
+      color: var(--info-text);
+    }
+
+    .callout-warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .callout-danger {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+      font-size: 0.98rem;
+    }
+
+    .callout p {
+      color: inherit;
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93rem;
+    }
+
+    th, td {
+      padding: 0.8rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-subtle);
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .divider {
+      border: 0;
+      border-top: 1px dashed var(--border);
+      margin: 1.65rem 0;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      padding: 1.5rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: static;
+      }
+      .outcomes-grid,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 1.35rem;
+      }
+      .hero {
+        padding: 2.2rem 1.1rem;
+      }
+    }
+
+    /* Print Styling */
+    @media print {
+      .topbar, .sidebar, .copy-btn {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+        color: #000000;
+      }
+      .layout {
+        display: block;
+        margin: 0;
+        padding: 0;
+      }
+      .card {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+        break-inside: avoid-page;
+        margin-bottom: 1.25rem;
+      }
+      .hero {
+        background: #1e3a8a !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Section -->
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-meta">កម្រិតបរិញ្ញាបត្ររង (Associate Degree) • ជំពូកទី ៤</div>
+      <h1>មេរៀនទី ៤៖ អនុគមន៍ (Functions)</h1>
+      <p>
+        នៅពេលកម្មវិធីកាន់តែធំ និងស្មុគស្មាញ ការសរសេរកូដទាំងអស់ប្រមូលផ្តុំគ្នានៅក្នុងអនុគមន៍
+        <code style="background:rgba(255,255,255,0.16);padding:0.12rem 0.45rem;border-radius:5px;font-family:'JetBrains Mono',monospace;">main()</code>
+        តែមួយ ធ្វើឱ្យកូដពិបាកអាន ពិបាកស្វែងរកកំហុស និងពិបាកគ្រប់គ្រង។ ដើម្បីដោះស្រាយបញ្ហានេះ ភាសា C អនុញ្ញាតឱ្យយើងបែងចែកកម្មវិធីជាផ្នែកតូចៗ
+        ដែលហៅថា <strong>អនុគមន៍ (Functions)</strong>។
+      </p>
+    </div>
+  </div>
+
+  <!-- Main Content Layout -->
+  <div class="layout">
+    <!-- Sidebar TOC -->
+    <aside class="sidebar" aria-label="មាតិកាមេរៀនទី ៤">
+      <div class="sidebar-title">មាតិកាមេរៀនទី ៤</div>
+      <ul class="toc">
+        <li><a href="#learning-outcomes">គោលបំណងនៃការសិក្សា</a></li>
+        <li><a href="#sec-4-1">៤.១. Modular Programming</a></li>
+        <li>
+          <a href="#sec-4-2">៤.២. Declaration, Definition &amp; Call</a>
+          <ul class="toc-sub">
+            <li><a href="#func-decl">១. Function Declaration</a></li>
+            <li><a href="#func-def">២. Function Definition</a></li>
+            <li><a href="#func-call">៣. Function Call</a></li>
+          </ul>
+        </li>
+        <li><a href="#sec-4-3">៤.៣. Parameters &amp; Return Types</a></li>
+        <li><a href="#sec-4-4">៤.៤. Pass by Value</a></li>
+        <li><a href="#sec-4-5">៤.៥. វិសាលភាពអថេរ (Scope)</a></li>
+        <li><a href="#sec-4-6">៤.៦. Storage Classes ក្នុង C</a></li>
+        <li><a href="#sec-4-7">៤.៧. អនុគមន៍ហៅខ្លួនឯង (Recursion)</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Article -->
+    <main class="content">
+
+      <!-- Learning Outcomes -->
+      <section class="card" id="learning-outcomes">
+        <h2>គោលបំណងនៃការសិក្សា (Learning Outcomes)</h2>
+        <p class="outcomes-intro">ក្រោយពីបញ្ចប់ជំពូកនេះ និស្សិតនឹងមានសមត្ថភាព៖</p>
+        <div class="outcomes-grid">
+          <div class="outcome-box">
+            <h3>ចំណេះដឹង (Knowledge)</h3>
+            <ul>
+              <li>ពន្យល់ពីអត្ថប្រយោជន៍នៃ Modular Programming, ភាពខុសគ្នារវាង Function Declaration (Prototype), Definition និង Function Call។</li>
+              <li>បែងចែកច្បាស់លាស់រវាងវិសាលភាពអថេរ (Local vs Global Scope), ថ្នាក់ផ្ទុកទិន្នន័យ (<code class="inline">auto</code>, <code class="inline">static</code>) និងគោលការណ៍អនុគមន៍ហៅខ្លួនឯង (Recursion និង Base Case)។</li>
+            </ul>
+          </div>
+          <div class="outcome-box skills">
+            <h3>បំណិន (Skills)</h3>
+            <ul>
+              <li>បំបែកបញ្ហាធំទៅជាអនុគមន៍តូចៗដែលមានប៉ារ៉ាម៉ែត្រ និងតម្លៃត្រឡប់ (Return Values) ដើម្បីបង្កើតកម្មវិធីដែលអាចប្រើប្រាស់កូដឡើងវិញបាន។</li>
+              <li>សរសេរអនុគមន៍បែប Recursion សម្រាប់ដោះស្រាយបញ្ហាគណិតវិទ្យាមូលដ្ឋាន (ឧ. Factorial, Fibonacci)។</li>
+            </ul>
+          </div>
+          <div class="outcome-box attitude">
+            <h3>ឥរិយាបថ (Attitude)</h3>
+            <ul>
+              <li>ប្រកាន់ខ្ជាប់នូវគោលការណ៍មិនសរសេរកូដដដែលៗ (DRY) និងជៀសវាងការប្រើប្រាស់ Global Variables ដោយមិនចាំបាច់។</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4.1 -->
+      <section class="card" id="sec-4-1">
+        <h2>៤.១. គំនិតនៃការបែងចែកកម្មវិធីជាផ្នែកៗ (Modular Programming)</h2>
+        <p>
+          <strong>Modular Programming</strong> គឺជាបច្ចេកទេសសរសេរកម្មវិធី ដោយបំបែកការងារធំមួយ ជាការងារតូចៗជាច្រើន
+          ហើយការងារតូចៗនីមួយៗត្រូវបានសរសេរជាអនុគមន៍ដាច់ដោយឡែកពីគ្នា។
+        </p>
+
+        <h3>អត្ថប្រយោជន៍នៃការប្រើប្រាស់ Functions</h3>
+        <div class="grid-2">
+          <div class="mini-card">
+            <div class="mini-card-title">Reusability (ការប្រើប្រាស់ឡើងវិញ)</div>
+            <p>សរសេរកូដម្តង អាចហៅយកទៅប្រើបានច្រើនកន្លែង ដោយមិនបាច់សរសេរកូដដដែលៗឡើងវិញ។</p>
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-title">Readability (ងាយស្រួលអាន)</div>
+            <p>កូដមានរបៀបរៀបរយ ងាយយល់ និងខ្លីជាងមុន។</p>
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-title">Debugging (ងាយស្រួលរកកំហុស)</div>
+            <p>ពេលមានបញ្ហា យើងអាចឆែករកកំហុសទៅតាមអនុគមន៍នីមួយៗដាច់ដោយឡែក។</p>
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-title">Teamwork (ការធ្វើការជាក្រុម)</div>
+            <p>សមាជិកក្រុមអាចបែងចែកគ្នាសរសេរអនុគមន៍ផ្សេងៗគ្នា ក្នុងពេលតែមួយ។</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4.2 -->
+      <section class="card" id="sec-4-2">
+        <h2>៤.២. ការប្រកាស (Declaration), ការបង្កើត (Definition) និងការហៅប្រើ (Function Call)</h2>
+        <p>ការប្រើប្រាស់អនុគមន៍ (Function) នៅក្នុងភាសា C ឆ្លងកាត់ <strong>៣ ដំណាក់កាល</strong>៖</p>
+        <p>1. Function Declaration (ការប្រកាសអនុគមន៍ ឬ Prototype)</p>
+        <p>2. Function Definition (ការបង្កើតកូដអនុគមន៍)</p>
+        <p>3. Function Call (ការហៅអនុគមន៍មកប្រើ)</p>
+
+        <div id="func-decl">
+          <h3>១. Function Declaration (ការប្រកាសអនុគមន៍ ឬ Prototype)</h3>
+          <p>
+            Function Declaration គឺការប្រាប់ Compiler ឱ្យដឹងមុនអំពីឈ្មោះអនុគមន៍ ប្រភេទទិន្នន័យដែលវាបញ្ជូនត្រឡប់មកវិញ
+            និងប៉ារ៉ាម៉ែត្ររបស់វា។ ជាទូទៅ វាត្រូវបានសរសេរនៅខាងលើអនុគមន៍ <code class="inline">main()</code>។
+          </p>
+          <div class="syntax-box">
+            <div class="syntax-label">Syntax</div>
+            <pre>return_type function_name(parameter_list);</pre>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <div id="func-def">
+          <h3>២. Function Definition (ការបង្កើតកូដអនុគមន៍)</h3>
+          <p>
+            Function Definition គឺជាការសរសេរតួសេចក្តី (កូដពិតប្រាកដ) របស់អនុគមន៍ ថាតើវាត្រូវធ្វើអ្វីខ្លះ។
+          </p>
+          <div class="syntax-box">
+            <div class="syntax-label">ទម្រង់ទូទៅ (Syntax)</div>
+            <pre>return_type function_name(parameter_list) {
+    // កូដបញ្ជា (Statements)
+}</pre>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <div id="func-call">
+          <h3>៣. Function Call (ការហៅអនុគមន៍មកប្រើ)</h3>
+          <p>
+            Function Call គឺការប្រើប្រាស់ឈ្មោះអនុគមន៍ ដើម្បីឱ្យកូដនៅក្នុងនោះដំណើរការ។
+            យើងហៅវានៅក្នុង <code class="inline">main()</code> ឬក្នុងអនុគមន៍ផ្សេងទៀត។
+          </p>
+
+          <h4>ឧទាហរណ៍ជាក់ស្តែង</h4>
+          <div class="code-wrapper">
+            <div class="code-header">
+              <span class="code-lang"><span class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></span> C Example — Declaration, Definition &amp; Call</span>
+              <button class="copy-btn" type="button">ចម្លងកូដ</button>
+            </div>
+            <pre><code class="language-c">#include &lt;stdio.h&gt;
+
+// 1. Declaration (Prototype)
+void printGreeting();
+
+int main() {
+    printf("ចាប់ផ្តើមកម្មវិធី...\n");
+
+    // 3. Function Call
+    printGreeting();
+    printGreeting(); // អាចហៅប្រើប៉ុន្មានដងក៏បាន
+
+    printf("បញ្ចប់កម្មវិធី។\n");
+    return 0;
+}
+
+// 2. Definition
+void printGreeting() {
+    printf("សួស្តី! សូមស្វាគមន៍មកកាន់ C Programming។\n");
+}</code></pre>
+          </div>
+
+          <div class="output-box">
+            <div class="output-header">លទ្ធផល (Output)</div>
+            <pre>ចាប់ផ្តើមកម្មវិធី...
+សួស្តី! សូមស្វាគមន៍មកកាន់ C Programming។
+សួស្តី! សូមស្វាគមន៍មកកាន់ C Programming។
+បញ្ចប់កម្មវិធី។</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4.3 -->
+      <section class="card" id="sec-4-3">
+        <h2>៤.៣. Parameters/Arguments និង Return Types</h2>
+        <ul class="styled-list">
+          <li>
+            <strong>Parameters:</strong> ជាអថេរដែលប្រកាសនៅក្នុងវង់ក្រចករបស់អនុគមន៍ (ពេលបង្កើត) ដើម្បីទទួលទិន្នន័យពីខាងក្រៅ។
+          </li>
+          <li>
+            <strong>Arguments:</strong> ជាតម្លៃពិតប្រាកដ (Data) ដែលយើងបញ្ជូនទៅឱ្យអនុគមន៍ (ពេលហៅប្រើ)។
+          </li>
+          <li>
+            <strong>Return type:</strong> ជាប្រភេទទិន្នន័យដែលអនុគមន៍នឹងបញ្ជូនលទ្ធផលត្រឡប់មកវិញ (ប្រើពាក្យគន្លឹះ <code class="inline">return</code>)។
+            ប្រសិនបើអនុគមន៍មិនបញ្ជូនអ្វីមកវិញទេ យើងត្រូវប្រើពាក្យ <code class="inline">void</code>។
+          </li>
+        </ul>
+
+        <h3>ឧទាហរណ៍៖ អនុគមន៍បូកលេខពីរ</h3>
+        <div class="code-wrapper">
+          <div class="code-header">
+            <span class="code-lang"><span class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></span> C Example — Parameters &amp; Return Value</span>
+            <button class="copy-btn" type="button">ចម្លងកូដ</button>
+          </div>
+          <pre><code class="language-c">#include &lt;stdio.h&gt;
+
+// ប្រកាសអនុគមន៍ ដែលទទួលយក int ពីរ និង return int មកវិញ
+int addNumbers(int a, int b);
+
+int main() {
+    int result;
+    // ហៅប្រើ ដោយបញ្ជូន Arguments 5 និង 10
+    result = addNumbers(5, 10);
+    printf("លទ្ធផលបូក = %d\n", result);
+    return 0;
+}
+
+// ការបង្កើតអនុគមន៍
+int addNumbers(int a, int b) { // a និង b គឺជា Parameters
+    int sum = a + b;
+    return sum; // បញ្ជូនតម្លៃលទ្ធផលត្រឡប់ទៅកន្លែងហៅវិញ
+}</code></pre>
+        </div>
+
+        <div class="output-box">
+          <div class="output-header">លទ្ធផល (Output)</div>
+          <pre>លទ្ធផលបូក = 15</pre>
+        </div>
+      </section>
+
+      <!-- Section 4.4 -->
+      <section class="card" id="sec-4-4">
+        <h2>៤.៤. Pass by Value</h2>
+        <p>
+          នៅក្នុងភាសា C តាមលំនាំដើម (Default) ការបញ្ជូន Arguments ទៅឱ្យអនុគមន៍ គឺហៅថា <strong>Pass by Value</strong>។
+          មានន័យថា កម្មវិធីចម្លង (Copy) ត្រឹមតែតម្លៃរបស់អថេរទៅឱ្យប៉ារ៉ាម៉ែត្រប៉ុណ្ណោះ។
+          ដូច្នេះ រាល់ការផ្លាស់ប្តូរតម្លៃនៅក្នុងអនុគមន៍ <strong>មិនប៉ះពាល់</strong> ដល់អថេរដើមនៅខាងក្រៅឡើយ។
+        </p>
+
+        <div class="code-wrapper">
+          <div class="code-header">
+            <span class="code-lang"><span class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></span> C Example — Pass by Value</span>
+            <button class="copy-btn" type="button">ចម្លងកូដ</button>
+          </div>
+          <pre><code class="language-c">#include &lt;stdio.h&gt;
+
+void modifyValue(int x) {
+    x = x + 10; // ផ្លាស់ប្តូរតម្លៃ x តែនៅទីនេះប៉ុណ្ណោះ
+    printf("តម្លៃ x នៅក្នុងអនុគមន៍ = %d\n", x);
+}
+
+int main() {
+    int num = 5;
+    modifyValue(num); // បញ្ជូនត្រឹមតម្លៃលេខ 5 (ចម្លង)
+
+    // តម្លៃ num នៅតែ 5 ដដែល មិនប្រែប្រួលទេ
+    printf("តម្លៃ num នៅក្នុង main = %d\n", num);
+    return 0;
+}</code></pre>
+        </div>
+
+        <div class="output-box">
+          <div class="output-header">លទ្ធផល (Output)</div>
+          <pre>តម្លៃ x នៅក្នុងអនុគមន៍ = 15
+តម្លៃ num នៅក្នុង main = 5</pre>
+        </div>
+
+        <div class="callout callout-info">
+          <div class="callout-title">ចំណាំបន្ថែម</div>
+          <p>យើងនឹងរៀនពីរបៀបផ្លាស់ប្តូរតម្លៃដើម (<strong>Pass by Reference</strong>) នៅក្នុងជំពូក Pointer (ជំពូកទី ៦)។</p>
+        </div>
+      </section>
+
+      <!-- Section 4.5 -->
+      <section class="card" id="sec-4-5">
+        <h2>៤.៥. វិសាលភាពអថេរ (Variable Scope: Local vs Global)</h2>
+        <p>
+          <strong>Scope</strong> គឺជាដែនកំណត់ ដែលកំណត់ថាអថេរមួយអាចត្រូវអាន ឬស្គាល់នៅកន្លែងណាមួយនៃកម្មវិធី។
+        </p>
+
+        <div class="grid-2">
+          <div class="mini-card">
+            <div class="mini-card-title">១. Local Variables (អថេរមូលដ្ឋាន)</div>
+            <p>
+              ជាអថេរដែលត្រូវបានប្រកាស <strong>នៅខាងក្នុង</strong> អនុគមន៍ ឬប្លុកកូដ <code class="inline">{ }</code> ណាមួយ។
+              វាអាចប្រើបានតែនៅក្នុងប្លុកនោះប៉ុណ្ណោះ ហើយនឹងត្រូវលុបចេញពីអង្គចងចាំពេលប្លុកនោះដំណើរការចប់ (Lifetime ខ្លី)។
+            </p>
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-title">២. Global Variables (អថេរសកល)</div>
+            <p>
+              ជាអថេរដែលត្រូវបានប្រកាស <strong>នៅខាងក្រៅ</strong> រាល់អនុគមន៍ទាំងអស់ (ជាទូទៅនៅខាងលើគេបង្អស់)។
+              វាអាចត្រូវបានចូលប្រើ (Access) ពីគ្រប់អនុគមន៍ទាំងអស់នៅក្នុងឯកសារនោះ។ អាយុកាលរបស់វា (Lifetime) ស្មើនឹងអាយុកាលរបស់កម្មវិធីទាំងមូល។
+            </p>
+          </div>
+        </div>
+
+        <div class="code-wrapper">
+          <div class="code-header">
+            <span class="code-lang"><span class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></span> C Example — Local vs Global Scope</span>
+            <button class="copy-btn" type="button">ចម្លងកូដ</button>
+          </div>
+          <pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int globalVar = 100; // Global Variable
+
+void testFunction() {
+    int localVar = 10; // Local Variable
+    printf("Global (in test): %d, Local: %d\n", globalVar, localVar);
+}
+
+int main() {
+    printf("Global (in main): %d\n", globalVar);
+    testFunction();
+    // printf("%d", localVar); // នឹងបញ្ចេញ Error ព្រោះ main មិនស្គាល់ localVar ទេ
+    return 0;
+}</code></pre>
+        </div>
+
+        <div class="output-box">
+          <div class="output-header">លទ្ធផល (Output)</div>
+          <pre>Global (in main): 100
+Global (in test): 100, Local: 10</pre>
+        </div>
+      </section>
+
+      <!-- Section 4.6 -->
+      <section class="card" id="sec-4-6">
+        <h2>៤.៦. Storage Classes ក្នុង C (auto, register, static, extern)</h2>
+        <p>
+          <strong>Storage Classes</strong> កំណត់ពី ទីតាំងផ្ទុក អាយុកាល វិសាលភាព និងតម្លៃលំនាំដើមរបស់អថេរ។
+          ភាសា C មាន Storage Classes ចំនួន <strong>៤ ប្រភេទ</strong>៖
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 18%;">ពាក្យគន្លឹះ</th>
+                <th>ការពិពណ៌នា និងការប្រើប្រាស់</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code class="inline">auto</code></td>
+                <td>ជាប្រភេទលំនាំដើមសម្រាប់រាល់ Local variables ទាំងអស់។ (ឧ. <code class="inline">auto int i = 5;</code> គឺដូចគ្នានឹង <code class="inline">int i = 5;</code>)។</td>
+              </tr>
+              <tr>
+                <td><code class="inline">register</code></td>
+                <td>ស្នើសុំ Compiler ឱ្យផ្ទុកអថេរនេះនៅក្នុង Registers របស់ CPU (ជាជាងក្នុង RAM) ដើម្បីឱ្យដំណើរការបានលឿន។ គេច្រើនប្រើសម្រាប់អថេរក្នុង Loop (<code class="inline">register int i;</code>) ប៉ុន្តែមិនធានាថាបានជោគជ័យជានិច្ចទេ។</td>
+              </tr>
+              <tr>
+                <td><code class="inline">static</code></td>
+                <td><strong>សំខាន់ណាស់!</strong> វាធ្វើឱ្យ Local variable មួយរក្សាតម្លៃរបស់វាទុក ពីការហៅអនុគមន៍ម្តង ទៅម្តងទៀត ដោយមិនលុបវាចោលឡើយ ទោះបីជាអនុគមន៍នោះដំណើរការចប់ក៏ដោយ។</td>
+              </tr>
+              <tr>
+                <td><code class="inline">extern</code></td>
+                <td>ប្រើសម្រាប់ប្រាប់ Compiler ថា អថេរនេះត្រូវបានប្រកាសនិងកំណត់តម្លៃរួចហើយ នៅក្នុងឯកសារ (File) ផ្សេងមួយទៀត។</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>ឧទាហរណ៍ការប្រើប្រាស់ <code class="inline">static</code></h3>
+        <div class="code-wrapper">
+          <div class="code-header">
+            <span class="code-lang"><span class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></span> C Example — static Variable</span>
+            <button class="copy-btn" type="button">ចម្លងកូដ</button>
+          </div>
+          <pre><code class="language-c">void countFunction() {
+    static int count = 0; // ប្រកាសនិងផ្តល់តម្លៃ 0 តែម្តងគត់នៅពេលហៅដំបូង
+    count++;
+    printf("Count = %d\n", count);
+}
+// បើហៅ countFunction() 3 ដង លទ្ធផលគឺ: 1, 2, 3 (បើគ្មាន static លទ្ធផលគឺ 1, 1, 1)</code></pre>
+        </div>
+
+        <div class="output-box">
+          <div class="output-header">លទ្ធផលនៅពេលហៅ countFunction() ៣ ដង</div>
+          <pre>Count = 1
+Count = 2
+Count = 3</pre>
+        </div>
+      </section>
+
+      <!-- Section 4.7 -->
+      <section class="card" id="sec-4-7">
+        <h2>៤.៧. អនុគមន៍ហៅខ្លួនឯង (Recursion)</h2>
+        <p>
+          <strong>Recursion</strong> គឺជាលក្ខណៈពិសេសមួយដែលអនុគមន៍មួយ <strong>ហៅឈ្មោះខ្លួនឯងមកប្រើ</strong> នៅខាងក្នុងតួរបស់វាផ្ទាល់។
+        </p>
+
+        <div class="callout callout-danger">
+          <div class="callout-title">ច្បាប់សំខាន់បំផុតនៃ Recursion (Base Case)</div>
+          <p>
+            អនុគមន៍ Recursion ត្រូវតែមាន <strong>លក្ខខណ្ឌបញ្ឈប់ (Base Case)</strong> ជានិច្ច។
+            បើមិនដូច្នោះទេ វានឹងហៅខ្លួនឯងរហូតគ្មានទីបញ្ចប់ បណ្តាលឱ្យកម្មវិធីគាំង (<strong>Stack Overflow</strong>)។
+          </p>
+        </div>
+
+        <h3>ការប្រៀបធៀប Recursion និង Iteration (Loops)</h3>
+        <ul class="styled-list">
+          <li>រាល់បញ្ហាដែលដោះស្រាយដោយ Recursion អាចដោះស្រាយដោយ Loops បាន។</li>
+          <li>Recursion ជួយឱ្យកូដខ្លី និងងាយអានជាង (ជាពិសេសក្នុងរូបមន្តគណិតវិទ្យាស្មុគស្មាញ) តែវាស៊ីអង្គចងចាំ (RAM) ច្រើនជាង Loops។</li>
+        </ul>
+
+        <h3>ឧទាហរណ៍៖ ការគណនា Factorial (<code class="inline">n!</code>)</h3>
+        <div class="formula-box">
+          5! = 5 × 4 × 3 × 2 × 1 = 120
+        </div>
+
+        <div class="code-wrapper">
+          <div class="code-header">
+            <span class="code-lang"><span class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></span> C Example — Recursion (Factorial)</span>
+            <button class="copy-btn" type="button">ចម្លងកូដ</button>
+          </div>
+          <pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int factorial(int n) {
+    // 1. លក្ខខណ្ឌបញ្ឈប់ (Base case)
+    if (n == 0 || n == 1) {
+        return 1;
+    }
+    // 2. ការហៅខ្លួនឯង (Recursive call)
+    else {
+        return n * factorial(n - 1);
+    }
+}
+
+int main() {
+    int num = 5;
+    printf("Factorial នៃ %d គឺ %d\n", num, factorial(num));
+    // លទ្ធផល: Factorial នៃ 5 គឺ 120
+    return 0;
+}</code></pre>
+        </div>
+
+        <div class="output-box">
+          <div class="output-header">លទ្ធផល (Output)</div>
+          <pre>Factorial នៃ 5 គឺ 120</pre>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer>
+    ឯកសារមេរៀន C Programming • ជំពូកទី ៤៖ អនុគមន៍ (Functions)
+  </footer>
+
+  <script>
+    // 1. Dark/Light Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('lesson4-theme');
+    if (savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      themeToggle.textContent = '☀️ របៀបភ្លឺ';
+    }
+    themeToggle.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        localStorage.setItem('lesson4-theme', 'light');
+        themeToggle.textContent = '🌙 របៀបងងឹត';
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('lesson4-theme', 'dark');
+        themeToggle.textContent = '☀️ របៀបភ្លឺ';
+      }
+    });
+
+    // 2. Copy Code Buttons
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const codeEl = btn.closest('.code-wrapper').querySelector('pre code');
+        const rawText = codeEl.innerText;
+        try {
+          await navigator.clipboard.writeText(rawText);
+          const original = btn.textContent;
+          btn.textContent = '✓ បានចម្លង';
+          setTimeout(() => { btn.textContent = original; }, 1600);
+        } catch (err) {
+          btn.textContent = 'មិនអាចចម្លងបាន';
+          setTimeout(() => { btn.textContent = 'ចម្លងកូដ'; }, 1600);
+        }
+      });
+    });
+
+    // 3. Lightweight Offline C Syntax Highlighter
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function highlightC(code) {
+      const tokenRegex = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\])*"|^\s*#\s*\w+[^\n]*|\b(?:auto|register|static|extern|int|float|double|char|void|if|else|switch|case|default|break|continue|goto|while|do|for|return|const)\b|\b(?:printf|scanf|main|printGreeting|addNumbers|modifyValue|testFunction|countFunction|factorial)\b|\b\d+\b)/gm;
+      let result = '';
+      let lastIndex = 0;
+      let match;
+
+      while ((match = tokenRegex.exec(code)) !== null) {
+        if (match.index > lastIndex) {
+          result += escapeHtml(code.slice(lastIndex, match.index));
+        }
+        const tok = match[0];
+        let cls = '';
+        if (tok.startsWith('//') || tok.startsWith('/*')) {
+          cls = 'tok-cmt';
+        } else if (tok.startsWith('"')) {
+          cls = 'tok-str';
+        } else if (/^\s*#/.test(tok)) {
+          cls = 'tok-prep';
+        } else if (/^(printf|scanf|main|printGreeting|addNumbers|modifyValue|testFunction|countFunction|factorial)$/.test(tok)) {
+          cls = 'tok-fn';
+        } else if (/^\d+$/.test(tok)) {
+          cls = 'tok-num';
+        } else {
+          cls = 'tok-kw';
+        }
+        result += `<span class="${cls}">${escapeHtml(tok)}</span>`;
+        lastIndex = tokenRegex.lastIndex;
+      }
+
+      if (lastIndex < code.length) {
+        result += escapeHtml(code.slice(lastIndex));
+      }
+      return result;
+    }
+
+    document.querySelectorAll('code.language-c').forEach((el) => {
+      const raw = el.textContent;
+      el.innerHTML = highlightC(raw);
+    });
+
+    // 4. Active TOC Highlight on Scroll
+    const tocLinks = Array.from(document.querySelectorAll('.toc a'));
+    const sections = tocLinks
+      .map((a) => document.querySelector(a.getAttribute('href')))
+      .filter(Boolean);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            tocLinks.forEach((link) => {
+              link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+            });
+          }
+        });
+      },
+      { rootMargin: '-18% 0px -70% 0px', threshold: 0 }
+    );
+
+    sections.forEach((sec) => observer.observe(sec));
+  </script>
+</body>
+</html>
