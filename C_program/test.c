@@ -1,8 +1,16 @@
-#include<stdio.h>
-int main(){
-   int x=5;
-   int y=6;
-   printf("x|y: %d\n", x|y);
-   printf("x>>=4: %d\n", x>>=4);
-   return 0;
+#include <stdio.h>
+
+int main() {
+    int n, sum = 0;
+
+    printf("Enter a positive integer: ");
+    scanf("%d", &n);
+
+    for (int i = 1; i <= n; i++) {
+        sum += i;
+    }
+
+    printf("Sum from 1 to %d is: %d\n", n, sum);
+
+    return 0;
 }

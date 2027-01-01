@@ -613,13 +613,12 @@
   <!-- Hero Section -->
   <div class="hero">
     <div class="hero-inner">
-      <div class="hero-meta">កម្រិតបរិញ្ញាបត្រ (Bachelor Degree) • ជំពូកទី ៣</div>
+      <div class="hero-meta">កម្រិតបរិញ្ញាបត្ររង (Associate Degree) • ជំពូកទី ៣</div>
       <h1>មេរៀនទី ៣៖ រចនាសម្ព័ន្ធត្រួតពិនិត្យ (Control Structures)</h1>
       <p>
         ជាទូទៅ កម្មវិធី C ដំណើរការបញ្ជា (Statements) ពីលើចុះក្រោម តាមលំដាប់លំដោយ។ ប៉ុន្តែ នៅក្នុងការសរសេរកម្មវិធីជាក់ស្តែង
         យើងតែងតែចង់ឱ្យកម្មវិធីចេះ <strong>«ធ្វើការសម្រេចចិត្ត»</strong> ថាតើត្រូវដំណើរការកូដមួយផ្នែក ឬរំលងវា ឬចង់ឱ្យវា
-        <strong>«ធ្វើការងារដដែលៗ»</strong> ច្រើនដង។ ដើម្បីសម្រេចការងារទាំងនេះ យើងត្រូវប្រើ
-        <strong>រចនាសម្ព័ន្ធត្រួតពិនិត្យ (Control Structures)</strong> ដែលចែកជាពីរធំៗគឺ៖
+        <strong>«ធ្វើការងារដដែលៗ»</strong> ច្រើនដង។ ដើម្បីសម្រេចការងារទាំងនេះ យើងប្រើ <strong>រចនាសម្ព័ន្ធត្រួតពិនិត្យ (Control Structures)</strong> ដែលមានប្រភេទចម្បងពីរគឺ៖
         <strong>រចនាសម្ព័ន្ធលក្ខខណ្ឌ (Selection)</strong> និង <strong>រចនាសម្ព័ន្ធវិលជុំ (Iteration/Loop)</strong>។
       </p>
     </div>
@@ -702,7 +701,7 @@
           </p>
 
           <div class="syntax-box">
-            <div class="syntax-label">ទម្រង់ទូទៅ (Syntax)</div>
+            <div class="syntax-label">(Syntax)</div>
             <pre>if (លក្ខខណ្ឌ) {
     // កូដដំណើរការបើសិនលក្ខខណ្ឌពិត
 }</pre>
@@ -711,12 +710,10 @@
           <div class="code-wrapper">
             <div class="code-header">
               <span class="code-lang"><span class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></span> C Example — if Statement</span>
-              <button class="copy-btn" type="button">ចម្លងកូដ</button>
             </div>
             <pre><code class="language-c">int age = 20;
 if (age &gt;= 18) {
-    printf("អ្នកមានសិទ្ធិបោះឆ្នោត។
-");
+    printf("អ្នកមានសិទ្ធិបោះឆ្នោត។ ");
 }</code></pre>
           </div>
         </div>
@@ -734,15 +731,12 @@ if (age &gt;= 18) {
           <div class="code-wrapper">
             <div class="code-header">
               <span class="code-lang"><span class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></span> C Example — if-else Statement</span>
-              <button class="copy-btn" type="button">ចម្លងកូដ</button>
             </div>
             <pre><code class="language-c">int number = 7;
 if (number % 2 == 0) {
-    printf("លេខគូ (Even Number)
-");
+    printf("លេខគូ (Even Number)");
 } else {
-    printf("លេខសេស (Odd Number)
-");
+    printf("លេខសេស (Odd Number)");
 }</code></pre>
           </div>
         </div>
@@ -759,22 +753,17 @@ if (number % 2 == 0) {
           <div class="code-wrapper">
             <div class="code-header">
               <span class="code-lang"><span class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></span> C Example — else if Ladder</span>
-              <button class="copy-btn" type="button">ចម្លងកូដ</button>
             </div>
             <pre><code class="language-c">int score = 85;
 
 if (score &gt;= 90) {
-    printf("និទ្ទេស A
-");
+    printf("និទ្ទេស A");
 } else if (score &gt;= 80) {
-    printf("និទ្ទេស B
-");
+    printf("និទ្ទេស B");
 } else if (score &gt;= 70) {
-    printf("និទ្ទេស C
-");
+    printf("និទ្ទេស C");
 } else {
-    printf("ធ្លាក់ (F)
-");
+    printf("ធ្លាក់ (F)");
 }</code></pre>
           </div>
         </div>
@@ -791,22 +780,19 @@ if (score &gt;= 90) {
           <div class="code-wrapper">
             <div class="code-header">
               <span class="code-lang"><span class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></span> C Example — Nested if</span>
-              <button class="copy-btn" type="button">ចម្លងកូដ</button>
             </div>
-            <pre><code class="language-c">int age = 25;
+            <pre><code class="language-c">
+int age = 25;
 int hasID = 1; // 1 តំណាងឱ្យ True
 
 if (age &gt;= 18) {
     if (hasID == 1) {
-        printf("អ្នកអាចចូលរួមកម្មវិធីបាន។
-");
+        printf("អ្នកអាចចូលរួមកម្មវិធីបាន។");
     } else {
-        printf("អ្នកខ្វះអត្តសញ្ញាណប័ណ្ណ។
-");
+        printf("អ្នកខ្វះអត្តសញ្ញាណប័ណ្ណ។");
     }
 } else {
-    printf("អ្នកមិនទាន់គ្រប់អាយុទេ។
-");
+    printf("អ្នកមិនទាន់គ្រប់អាយុទេ។");
 }</code></pre>
           </div>
         </div>
@@ -831,41 +817,32 @@ if (age &gt;= 18) {
         <div class="code-wrapper">
           <div class="code-header">
             <span class="code-lang"><span class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></span> C Example — switch-case</span>
-            <button class="copy-btn" type="button">ចម្លងកូដ</button>
           </div>
           <pre><code class="language-c">int day = 7;
 switch (day) {
     case 1:
-        printf("Monday
-");
+        printf("Monday");
         break; // បញ្ចប់ការត្រួតពិនិត្យនៅត្រឹមនេះ
     case 2:
-        printf("Tuesday
-");
+        printf("Tuesday");
         break;
     case 3:
-        printf("Wednesday
-");
+        printf("Wednesday");
         break;
     case 4:
-        printf("Thursday
-");
+        printf("Thursday");
         break;
     case 5:
-        printf("Friday
-");
+        printf("Friday");
         break;
     case 6:
-        printf("Saturday
-");
+        printf("Saturday");
         break;
     case 7:
-        printf("Sunday
-");
+        printf("Sunday");
         break;
     default: // ដំណើរការបើគ្មាន case ណាមួយត្រូវសោះ
-        printf("Input wrong value.
-");
+        printf("Input wrong value.");
 }</code></pre>
         </div>
       </section>
@@ -892,7 +869,7 @@ switch (day) {
           </p>
 
           <div class="syntax-box">
-            <div class="syntax-label">ទម្រង់ទូទៅ (Syntax)</div>
+            <div class="syntax-label">(Syntax)</div>
             <pre>while (condition) {
     // statement
 }</pre>
@@ -906,15 +883,13 @@ switch (day) {
           <div class="code-wrapper">
             <div class="code-header">
               <span class="code-lang"><span class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></span> C Example — Counter-Controlled while</span>
-              <button class="copy-btn" type="button">ចម្លងកូដ</button>
             </div>
             <pre><code class="language-c">#include &lt;stdio.h&gt;
 
 int main() {
     int i = 1; // ការកំណត់តម្លៃដំបូង (Initialization)
     while (i &lt;= 5) { // លក្ខខណ្ឌ (Condition)
-        printf("Number: %d
-", i);
+        printf("Number: %d", i);
         i++; // ការធ្វើបច្ចុប្បន្នភាព (Update)
     }
     return 0;
@@ -939,7 +914,6 @@ Number: 5</pre>
           <div class="code-wrapper">
             <div class="code-header">
               <span class="code-lang"><span class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></span> C Example — Sentinel-Controlled while</span>
-              <button class="copy-btn" type="button">ចម្លងកូដ</button>
             </div>
             <pre><code class="language-c">#include &lt;stdio.h&gt;
 
@@ -947,8 +921,7 @@ int main() {
     int num;
     int sum = 0;
 
-    printf("Enter numbers to add (enter 0 to stop):
-");
+    printf("Enter numbers to add (enter 0 to stop):");
     scanf("%d", &amp;num);
 
     while (num != 0) {
@@ -956,9 +929,8 @@ int main() {
         scanf("%d", &amp;num);
     }
 
-    printf("Total Sum: %d
-", sum);
-    return 0;
+    printf("Total Sum: %d", sum);
+return 0;
 }</code></pre>
           </div>
 
@@ -971,7 +943,6 @@ int main() {
           <div class="code-wrapper">
             <div class="code-header">
               <span class="code-lang"><span class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></span> C Example — while (1) with break</span>
-              <button class="copy-btn" type="button">ចម្លងកូដ</button>
             </div>
             <pre><code class="language-c">#include &lt;stdio.h&gt;
 
@@ -984,11 +955,9 @@ int main(void) {
         if (number &gt; 0) {
             break; // ចាកចេញពី Loop ភ្លាមៗ
         }
-        printf("Invalid input. Try again.
-");
+        printf("Invalid input. Try again.");
     }
-    printf("You entered: %d
-", number);
+    printf("You entered: %d", number);
     return 0;
 }</code></pre>
           </div>
@@ -1014,12 +983,10 @@ int main(void) {
           <div class="code-wrapper">
             <div class="code-header">
               <span class="code-lang"><span class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></span> ឧទាហរណ៍កំហុស — Semicolon បង្កជា Infinite Loop</span>
-              <button class="copy-btn" type="button">ចម្លងកូដ</button>
             </div>
             <pre><code class="language-c">// ខុស៖ ដំណើរការមិនចេះចប់ ដោយសារ i++ ស្ថិតនៅខាងក្រៅ Loop
 while (i &lt;= 5); {
-    printf("%d
-", i);
+    printf("%d", i);
     i++;
 }</code></pre>
           </div>
@@ -1033,20 +1000,44 @@ while (i &lt;= 5); {
           <p>
             ដំណើរការកូដក្នុងប្លុក <strong>យ៉ាងហោចណាស់ម្តង</strong> មុននឹងធ្វើការត្រួតពិនិត្យលក្ខខណ្ឌនៅចុងបញ្ចប់។
           </p>
+          
+          <div class="syntax-box">
+            <div class="syntax-label"><strong>(Syntax)</strong></div>
+            <pre>do {
+    // Statements to execute
+} while (condition);
+            </pre>
+          </div>
 
           <div class="code-wrapper">
             <div class="code-header">
               <span class="code-lang"><span class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></span> C Example — do-while loop</span>
-              <button class="copy-btn" type="button">ចម្លងកូដ</button>
             </div>
             <pre><code class="language-c">int j = 1;
 do {
-    printf("តម្លៃ j = %d
-", j);
+    printf("តម្លៃ j = %d", j);
     j++;
 } while (j &lt;= 5); // ត្រូវមានសញ្ញា ; នៅខាងចុង</code></pre>
+            </div>
           </div>
-        </div>
+
+                    <div class="code-wrapper">
+            <div class="code-header">
+              <span class="code-lang"><span class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></span> C Example — do-while loop</span>
+            </div>
+            <pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int number; 
+    do {
+        printf("Enter a positive integer: ");
+        scanf("%d", &number);
+    } while (number &lt;= 0);
+        printf("Valid input accepted: %d\n", number);
+    return 0;
+}</code></pre>
+            </div>
+          </div>
 
         <hr class="divider" />
 
@@ -1059,7 +1050,7 @@ do {
           </p>
 
           <div class="syntax-box">
-            <div class="syntax-label">ទម្រង់ទូទៅ (Syntax)</div>
+            <div class="syntax-label">Syntax</div>
             <pre>for (កំណត់តម្លៃដំបូង; លក្ខខណ្ឌ; ការប្រែប្រួលតម្លៃ) {
     // កូដបញ្ជា
 }</pre>
@@ -1067,13 +1058,29 @@ do {
 
           <div class="code-wrapper">
             <div class="code-header">
-              <span class="code-lang"><span class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></span> C Example — for loop</span>
-              <button class="copy-btn" type="button">ចម្លងកូដ</button>
+              <span class="code-lang"><span class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></span> C Example 1 — for loop</span>
             </div>
             <pre><code class="language-c">// បង្ហាញលេខពី 1 ដល់ 5
 for (int k = 1; k &lt;= 5; k++) {
-    printf("តម្លៃ k = %d
-", k);
+    printf("តម្លៃ k = %d", k);
+}</code></pre>
+          </div>
+        </div>
+
+          <div class="code-wrapper">
+            <div class="code-header">
+              <span class="code-lang"><span class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></span> C Example 2 — for loop</span>
+            </div>
+            <pre><code class="language-c">#include &lt;stdio.h&gt;
+int main() {
+    int n, sum = 0;
+        printf("Enter a positive integer: ");
+        scanf("%d", &n);
+    for (int i = 1; i &lt;= n; i++) {
+        sum += i;
+    }
+        printf("Sum from 1 to %d is: %d\n", n, sum);
+    return 0;
 }</code></pre>
           </div>
         </div>
@@ -1091,7 +1098,6 @@ for (int k = 1; k &lt;= 5; k++) {
         <div class="code-wrapper">
           <div class="code-header">
             <span class="code-lang"><span class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></span> C Example — Nested Loops Pattern</span>
-            <button class="copy-btn" type="button">ចម្លងកូដ</button>
           </div>
           <pre><code class="language-c">#include &lt;stdio.h&gt;
 
@@ -1104,8 +1110,7 @@ int main() {
         for (int j = 1; j &lt;= i; j++) {
             printf("* ");
         }
-        printf("
-"); // ចុះបន្ទាត់ថ្មី ក្រោយចប់មួយជួរដេក
+        printf(""); // ចុះបន្ទាត់ថ្មី ក្រោយចប់មួយជួរដេក
     }
     return 0;
 }</code></pre>
@@ -1137,7 +1142,6 @@ int main() {
         <div class="code-wrapper">
           <div class="code-header">
             <span class="code-lang"><span class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></span> C Example — break</span>
-            <button class="copy-btn" type="button">ចម្លងកូដ</button>
           </div>
           <pre><code class="language-c">for (int i = 1; i &lt;= 10; i++) {
     if (i == 5) {
